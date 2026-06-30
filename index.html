@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo Sopachuy | Valles de Chuquisaca</title>
+    <!-- Importando fuente profesional de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== CSS ==================== */
+        :root {
+            --primary: #1b5e20; /* Verde pino elegante */
+            --secondary: #d4af37; /* Dorado cálido */
+            --dark: #2c3e50;
+            --light: #f4f6f7;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* --- Barra de Navegación --- */
+        nav {
+            background-color: var(--white);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- Cabecera / Hero --- */
+        .hero {
+            /* Usamos un degradado elegante como fondo de portada */
+            background: linear-gradient(135deg, rgba(27,94,32,0.9), rgba(44,62,80,0.9));
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn-cta {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* --- Sección de Información --- */
+        .about {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* --- Galería de Experiencias (4 Imágenes Locales) --- */
+        .experiences {
+            background-color: var(--white);
+            padding: 80px 20px;
+        }
+
+        .experiences h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            background-color: var(--white);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-img-container {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1); /* Efecto zoom al pasar el ratón */
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- Pie de página --- */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- Botón Subir --- */
+        #btn-up {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+
+        #btn-up:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividad para celulares */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { padding: 15px 20px; flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HTML ==================== -->
+    
+    <!-- Barra de Navegación -->
+    <nav>
+        <div class="logo">Sopachuy Turístico</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#historia">Descubre</a></li>
+            <li><a href="#experiencias">Experiencias</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sección Portada -->
+    <section class="hero" id="inicio">
+        <h1>Sopachuy</h1>
+        <p>El tesoro escondido en los valles de Chuquisaca. Naturaleza, historia y aguas cristalinas a unas horas de Sucre.</p>
+        <button class="btn-cta" onclick="mostrarAlertaViaje()">Organizar mi Viaje</button>
+    </section>
+
+    <!-- Sección de Información Detallada -->
+    <section class="about" id="historia">
+        <h2>Un Paraíso en la Provincia Tomina</h2>
+        <p>Ubicado al sureste de la ciudad de Sucre, Sopachuy es un municipio que destaca por su clima templado y acogedor. Su nombre, de origen quechua, evoca la riqueza de sus tierras fértiles y la paz que transmiten sus paisajes rodeados de montañas.</p>
+        <p>A diferencia del bullicio de las grandes ciudades, aquí el tiempo corre a otro ritmo. Es el destino ideal para los amantes del ecoturismo, ofreciendo desde refrescantes balnearios naturales formados por sus ríos, hasta calles empedradas que conservan el encanto de la arquitectura colonial boliviana.</p>
+    </section>
+
+    <!-- Sección de Galería (4 ESPACIOS PARA TUS IMÁGENES LOCALES) -->
+    <section class="experiences" id="experiencias">
+        <h2>Lo que no te puedes perder</h2>
+        
+        <div class="grid-container">
+            
+            <!-- ESPACIO DE IMAGEN 1 -->
+            <div class="card" onclick="detalleCard('Ríos y Balnearios', 'Disfruta de las aguas refrescantes del Río San Antonio, ideales para nadar y relajarse bajo el sol chuquisaqueño.')">
+                <div class="card-img-container">
+                    <img src="so1.jpeg" alt="Ríos de Sopachuy">
+                </div>
+                <div class="card-content">
+                    <h3>Ríos Cristalinos</h3>
+                    <p>Aguas puras que descienden de las montañas, formando balnearios naturales perfectos para combatir el calor.</p>
+                </div>
+            </div>
+
+            <!-- ESPACIO DE IMAGEN 2 -->
+            <div class="card" onclick="detalleCard('Centro Histórico', 'Recorre la plaza principal y admira la iglesia, rodeada de casas con techos de teja y corredores tradicionales.')">
+                <div class="card-img-container">
+                    <img src="so2.jpg" alt="Pueblo de Sopachuy">
+                </div>
+                <div class="card-content">
+                    <h3>Arquitectura Colonial</h3>
+                    <p>Un pueblo pintoresco donde la historia se respira en cada rincón de sus tranquilas calles.</p>
+                </div>
+            </div>
+
+            <!-- ESPACIO DE IMAGEN 3 -->
+            <div class="card" onclick="detalleCard('Ecoturismo', 'Sopachuy está rodeado de senderos verdes. Ideal para caminatas fotográficas y respirar aire 100% puro.')">
+                <div class="card-img-container">
+                    <img src="so3.jpg" alt="Senderismo en Sopachuy">
+                </div>
+                <div class="card-content">
+                    <h3>Senderismo y Naturaleza</h3>
+                    <p>Explora valles y cerros con paisajes impresionantes, una flora diversa y vistas panorámicas inolvidables.</p>
+                </div>
+            </div>
+
+            <!-- ESPACIO DE IMAGEN 4 -->
+            <div class="card" onclick="detalleCard('Gastronomía Chuquisaqueña', 'No puedes irte sin probar el asado de chancho, el ají de palomitas o refrescarte con una chicha tradicional.')">
+                <div class="card-img-container">
+                    <img src="so4.jpg" alt="Gastronomía local">
+                </div>
+                <div class="card-content">
+                    <h3>Gastronomía Tradicional</h3>
+                    <p>Saborea los platos típicos de los valles, elaborados con productos frescos cultivados en la misma región.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 - Portal Turístico de Sopachuy, Chuquisaca, Bolivia.</p>
+        <p>Desarrollado para potenciar el turismo nacional.</p>
+    </footer>
+
+    <!-- Botón para subir rápido -->
+    <button id="btn-up" onclick="subirArriba()">&#8593;</button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Función del botón principal
+        function mostrarAlertaViaje() {
+            alert("¡Excelente decisión! Sopachuy cuenta con transporte público diario desde Sucre. Te recomendamos llevar ropa ligera, traje de baño, protector solar y cámara fotográfica.");
+        }
+
+        // Función dinámica para las tarjetas
+        function detalleCard(titulo, descripcion) {
+            alert("--- " + titulo + " ---\n\n" + descripcion);
+        }
+
+        // Lógica para el botón de "Subir arriba"
+        let btnUp = document.getElementById("btn-up");
+
+        // Mostrar u ocultar el botón según el scroll
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnUp.style.display = "block";
+            } else {
+                btnUp.style.display = "none";
+            }
+        };
+
+        // Función para subir suavemente
+        function subirArriba() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
